@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Facebook, Instagram, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { INSTAGRAM_URL } from './InstagramReels';
+import Logo from '../assets/Logo.png';
 
 const Footer = ({ onNavigate }) => {
   const { t } = useLanguage();
@@ -17,7 +18,14 @@ const Footer = ({ onNavigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-white">{t('nav.company')}</h3>
+            <div className="flex items-center space-x-3">
+              <img
+                src={Logo}
+                alt="Om Traders Building Materials Logo"
+                className="h-14 w-14 rounded-full bg-white object-contain p-0.5 shrink-0"
+              />
+              <h3 className="text-2xl font-bold text-white">{t('nav.company')}</h3>
+            </div>
             <p className="text-gray-300 leading-relaxed">
               {t('footer.description')}
             </p>
@@ -54,6 +62,7 @@ const Footer = ({ onNavigate }) => {
             <ul className="space-y-2">
               <li><a href="#/products" onClick={(e) => handleNav(e, 'products')} className="text-gray-300 hover:text-white transition-colors">{t('products.cement.name')}</a></li>
               <li><a href="#/products" onClick={(e) => handleNav(e, 'products')} className="text-gray-300 hover:text-white transition-colors">{t('products.steel.name')}</a></li>
+              <li><a href="#/products" onClick={(e) => handleNav(e, 'products')} className="text-gray-300 hover:text-white transition-colors">{t('products.sheetsPipes.name')}</a></li>
               <li><a href="#/products" onClick={(e) => handleNav(e, 'products')} className="text-gray-300 hover:text-white transition-colors">{t('products.concrete.name')}</a></li>
             </ul>
           </div>

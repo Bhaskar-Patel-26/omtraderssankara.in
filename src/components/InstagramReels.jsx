@@ -15,7 +15,7 @@ const reels = [
   },
   {
     id: 2,
-    title: 'UltraTech Cement Fresh Arrival',
+    title: 'UltraTech & ACC Cement Fresh Arrival',
     tag: 'Cement',
     image: Cement,
   },

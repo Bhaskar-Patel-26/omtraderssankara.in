@@ -1,16 +1,28 @@
 import { useState } from 'react';
-import { ArrowLeft, MessageCircle, PackageCheck, Ruler } from 'lucide-react';
+import { ArrowLeft, Layers, MessageCircle, PackageCheck, Ruler } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { openWhatsAppQuote } from '../utils/whatsapp';
 import TMT from '../assets/TMT.png';
 import Cement from '../assets/Cement.png';
-import Concrete from '../assets/Concrete.png';
+import BindingWire from '../assets/BindingWire.png';
+import ProfileSheet from '../assets/ProfileSheet.png';
+import MSPipe from '../assets/MSPipe.png';
 
-const SARTHA_SIZES = ['8mm', '10mm', '12mm', '16mm'];
+const TMT_SIZES = ['8mm', '10mm', '12mm', '16mm'];
+const CEMENT_TYPES = ['Normal', 'Premium'];
 
 const ProductsPage = ({ onBackHome }) => {
   const { t } = useLanguage();
-  const [selectedSarthaSize, setSelectedSarthaSize] = useState('8mm');
+  const [selectedOptions, setSelectedOptions] = useState({
+    'sartha-tmt': '8mm',
+    'goel-tmt': '8mm',
+    'ultratech-cement': 'Normal',
+    'acc-cement': 'Normal',
+  });
+
+  const handleOptionSelect = (productId, option) => {
+    setSelectedOptions((prev) => ({ ...prev, [productId]: option }));
+  };
 
   const products = [
     {
@@ -19,16 +31,10 @@ const ProductsPage = ({ onBackHome }) => {
       category: 'TMT Bars',
       image: TMT,
       description: t('productsPage.sartha.desc'),
-      sizes: SARTHA_SIZES,
-      whatsappLabel: `Sartha TMT (${selectedSarthaSize})`,
-    },
-    {
-      id: 'goel-binding-wire',
-      name: 'Goel Binding Wire',
-      category: 'Binding Wire',
-      image: Concrete,
-      description: t('productsPage.goelWire.desc'),
-      whatsappLabel: 'Goel Binding Wire',
+      optionLabel: t('productsPage.availableSizes'),
+      optionType: 'size',
+      options: TMT_SIZES,
+      whatsappLabel: `Sartha TMT (${selectedOptions['sartha-tmt']})`,
     },
     {
       id: 'goel-tmt',
@@ -36,7 +42,10 @@ const ProductsPage = ({ onBackHome }) => {
       category: 'TMT Bars',
       image: TMT,
       description: t('productsPage.goelTmt.desc'),
-      whatsappLabel: 'Goel TMT',
+      optionLabel: t('productsPage.availableSizes'),
+      optionType: 'size',
+      options: TMT_SIZES,
+      whatsappLabel: `Goel TMT (${selectedOptions['goel-tmt']})`,
     },
     {
       id: 'ultratech-cement',
@@ -44,7 +53,45 @@ const ProductsPage = ({ onBackHome }) => {
       category: 'Cement',
       image: Cement,
       description: t('productsPage.ultratech.desc'),
-      whatsappLabel: 'Ultratech Cement',
+      optionLabel: t('productsPage.availableTypes'),
+      optionType: 'type',
+      options: CEMENT_TYPES,
+      whatsappLabel: `Ultratech Cement (${selectedOptions['ultratech-cement']})`,
+    },
+    {
+      id: 'acc-cement',
+      name: 'ACC Cement',
+      category: 'Cement',
+      image: Cement,
+      description: t('productsPage.acc.desc'),
+      optionLabel: t('productsPage.availableTypes'),
+      optionType: 'type',
+      options: CEMENT_TYPES,
+      whatsappLabel: `ACC Cement (${selectedOptions['acc-cement']})`,
+    },
+    {
+      id: 'profile-sheet-all-size',
+      name: 'Profile Sheet (All Sizes)',
+      category: 'Roofing Sheets',
+      image: ProfileSheet,
+      description: t('productsPage.profileSheet.desc'),
+      whatsappLabel: 'Profile Sheet (All Sizes)',
+    },
+    {
+      id: 'ms-pipe',
+      name: 'MS Pipe',
+      category: 'Pipes & Steel',
+      image: MSPipe,
+      description: t('productsPage.msPipe.desc'),
+      whatsappLabel: 'MS Pipe',
+    },
+    {
+      id: 'goel-binding-wire',
+      name: 'Goel Binding Wire',
+      category: 'Binding Wire',
+      image: BindingWire,
+      description: t('productsPage.goelWire.desc'),
+      whatsappLabel: 'Goel Binding Wire',
     },
   ];
 
@@ -102,27 +149,31 @@ const ProductsPage = ({ onBackHome }) => {
                     {product.description}
                   </p>
 
-                  {product.sizes && (
+                  {product.options && (
                     <div className="mb-5">
                       <div className="flex items-center text-sm font-semibold text-gray-800 mb-2">
-                        <Ruler size={15} className="mr-1.5 text-orange-500" />
-                        {t('productsPage.availableSizes')}
+                        {product.optionType === 'type' ? (
+                          <Layers size={15} className="mr-1.5 text-orange-500" />
+                        ) : (
+                          <Ruler size={15} className="mr-1.5 text-orange-500" />
+                        )}
+                        {product.optionLabel}
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {product.sizes.map((size) => {
-                          const isSelected = selectedSarthaSize === size;
+                        {product.options.map((option) => {
+                          const isSelected = selectedOptions[product.id] === option;
                           return (
                             <button
-                              key={size}
+                              key={option}
                               type="button"
-                              onClick={() => setSelectedSarthaSize(size)}
+                              onClick={() => handleOptionSelect(product.id, option)}
                               className={`px-3 py-1.5 rounded-lg text-sm font-semibold border transition-colors ${
                                 isSelected
                                   ? 'bg-blue-800 text-white border-blue-800'
                                   : 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100'
                               }`}
                             >
-                              {size}
+                              {option}
                             </button>
                           );
                         })}
@@ -138,7 +189,7 @@ const ProductsPage = ({ onBackHome }) => {
                 >
                   <MessageCircle size={18} className="mr-2" />
                   {t('productsPage.getPrice')}
-                  {product.sizes ? ` (${selectedSarthaSize})` : ''}
+                  {product.options ? ` (${selectedOptions[product.id]})` : ''}
                 </button>
               </div>
             </div>

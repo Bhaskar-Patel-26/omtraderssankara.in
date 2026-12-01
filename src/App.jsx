@@ -37,11 +37,11 @@ function App() {
   useEffect(() => {
     const isProducts = currentPage === "products";
     const title = isProducts
-      ? "Products & Price List | Sartha TMT, Goel TMT, Binding Wire & Ultratech Cement - Om Traders Sankara"
-      : "Om Traders Sankara | Building Materials, TMT Bars & Cement in Sankara (Jonk), CG";
+      ? "Products & Price List | TMT Bars, Ultratech & ACC Cement, Profile Sheets & MS Pipe - Om Traders Sankara"
+      : "Om Traders Sankara | Building Materials, TMT Bars, Cement, Profile Sheets & MS Pipe in Sankara (Jonk), CG";
     const description = isProducts
-      ? "Check building material prices at Om Traders Sankara (Jonk), Chhattisgarh: Sartha TMT (8mm, 10mm, 12mm, 16mm), Goel Binding Wire, Goel TMT, and Ultratech Cement."
-      : "Om Traders in Sankara (Jonk), Chhattisgarh (492112) supplies quality building materials including Sartha TMT (8mm-16mm), Goel TMT, Goel Binding Wire, and UltraTech Cement with 10+ years of trusted service and fast delivery.";
+      ? "Check building material prices at Om Traders Sankara (Jonk), Chhattisgarh: Sartha TMT (8mm-16mm), Goel Binding Wire, Goel TMT, Ultratech Cement (Normal & Premium), ACC Cement (Normal & Premium), Profile Sheet (All Sizes), and MS Pipe."
+      : "Om Traders in Sankara (Jonk), Chhattisgarh (492112) supplies quality building materials including Sartha TMT (8mm-16mm), Goel TMT, Goel Binding Wire, Ultratech & ACC Cement (Normal & Premium), Profile Sheets (All Sizes), and MS Pipe with 10+ years of trusted service.";
     const canonicalUrl = isProducts
       ? "https://omtraderssankara.in/products"
       : "https://omtraderssankara.in/";

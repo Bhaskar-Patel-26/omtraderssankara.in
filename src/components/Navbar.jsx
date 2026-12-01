@@ -20,8 +20,8 @@ const Navbar = ({ currentPage, onNavigate }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <a href="#home" onClick={(e) => handleLinkClick(e, 'home', 'home')}>
-            <img src={Logo} alt="Om Traders Building Materials Sankara Logo" className="h-16" />
+          <a href="#home" onClick={(e) => handleLinkClick(e, 'home', 'home')} className="flex items-center">
+            <img src={Logo} alt="Om Traders Building Materials Sankara Logo" className="h-14 w-auto object-contain" />
           </a>
 
           {/* Desktop Menu */}
