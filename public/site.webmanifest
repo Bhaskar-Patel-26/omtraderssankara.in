@@ -1,0 +1,17 @@
+{
+  "name": "Om Traders - Building Materials",
+  "short_name": "Om Traders",
+  "description": "Trusted supplier of TMT bars, binding wire, and cement in Sankara (Jonk), Chhattisgarh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
