@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { openWhatsAppMessage } from '../utils/whatsapp';
 
 const Contact = () => {
   const { t } = useLanguage();
@@ -12,15 +13,13 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     try {
-      const targetPhone = '917000485141';
       const rawMessage = [
         `*Name:* ${name}`,
         `*Phone:* ${phone}`,
         `*Subject:* ${subject}`,
         `*Message:* ${message}`
       ].join('\n');
-      const whatsappLink = `https://wa.me/${targetPhone}?text=${encodeURIComponent(rawMessage)}`;
-      window.open(whatsappLink, '_blank', 'noopener,noreferrer');
+      openWhatsAppMessage(rawMessage);
 
       // Clear form
       setName('');
